@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>09 · 退款 Agent：生产观测与隔离</title>
+<title>09 · Agent 生产观测与隔离</title>
 <style>
   body{margin:0;background:#f7f8fa}
   svg{display:block;width:1280px;height:1040px;font:15px "PingFang SC","Noto Sans CJK SC",sans-serif;color:#192a39}
@@ -17,8 +17,8 @@
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1040" viewBox="0 0 1280 1040" role="img" aria-labelledby="title desc">
-  <title id="title">09 · 退款 Agent：生产观测与隔离</title>
-  <desc id="desc">可信身份进入后，报价、写入和状态查证使用独立配额。受控工具和外部业务服务执行授权，查证在过载时保留容量。各层遥测汇聚到指标和告警，不代替退款状态。</desc>
+  <title id="title">09 · Agent 生产观测与隔离</title>
+  <desc id="desc">可信身份进入后，新查询、状态写入和结果查证使用独立配额。受控工具调用外部服务；过载时优先保护查证。各层遥测汇聚到指标和告警，不代替业务状态。</desc>
   <defs>
     <marker id="call" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#304987"/></marker>
     <marker id="dep" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#9a5a1d"/></marker>
@@ -29,8 +29,8 @@
   <text x="40" y="55" class="kicker">AGENT 面试题集 / 专题 09</text>
   <rect x="1084" y="35" width="156" height="31" rx="15.5" fill="#e9edf9"/>
   <text x="1162" y="56" text-anchor="middle" class="label">教学逻辑视图</text>
-  <text x="40" y="101" class="title">退款 Agent：生产观测与隔离</text>
-  <text x="41" y="129" class="sub">过载时，优先保住已提交操作的状态查证；看板用于定位故障，不能证明一笔退款是否成功。</text>
+  <text x="40" y="101" class="title">Agent 生产观测与隔离</text>
+  <text x="41" y="129" class="sub">过载时，优先保住已提交操作的状态查证；看板用于定位故障，不代替业务结果。</text>
 
   <rect x="40" y="153" width="830" height="104" rx="16" fill="#e6f0f7"/>
   <rect x="40" y="302" width="830" height="152" rx="16" fill="#e6f3ec"/>
@@ -51,12 +51,12 @@
     <text x="62" y="387" class="small">独立配额与并发池</text>
     <text x="62" y="410" class="small">有界排队与截止时间</text>
     <rect x="245" y="321" width="192" height="97" rx="10" class="card"/>
-    <text x="262" y="350" class="name">报价</text>
-    <text x="262" y="375" class="small">高峰限制新增报价</text>
-    <text x="262" y="397" class="small">不以旧金额作承诺</text>
+    <text x="262" y="350" class="name">新查询</text>
+    <text x="262" y="375" class="small">高峰限制新增查询</text>
+    <text x="262" y="397" class="small">必要时降级非关键读取</text>
     <rect x="450" y="321" width="192" height="97" rx="10" class="card"/>
-    <text x="467" y="350" class="name">退款写入</text>
-    <text x="467" y="375" class="small">确认后才允许提交</text>
+    <text x="467" y="350" class="name">状态写入</text>
+    <text x="467" y="375" class="small">校验授权，必要时确认</text>
     <text x="467" y="397" class="small">持续异常则熔断新写</text>
     <rect x="655" y="321" width="192" height="97" rx="10" fill="#fff" stroke="#78a692" stroke-width="1.4"/>
     <text x="672" y="350" class="name accent">状态查证</text>
@@ -76,11 +76,11 @@
     <text x="62" y="717" class="section">业务权威来源</text>
     <text x="62" y="743" class="small">结果以业务记录为准</text>
     <rect x="245" y="672" width="192" height="80" rx="10" class="card"/>
-    <text x="262" y="704" class="name">订单 / 政策服务</text>
-    <text x="262" y="730" class="small">订单事实与有效规则</text>
+    <text x="262" y="704" class="name">数据与规则服务</text>
+    <text x="262" y="730" class="small">提供源数据与有效规则</text>
     <rect x="450" y="672" width="397" height="80" rx="10" class="card"/>
-    <text x="467" y="704" class="name">外部退款服务</text>
-    <text x="467" y="730" class="small">执行幂等退款，提供权威状态与业务回执</text>
+    <text x="467" y="704" class="name">外部执行服务</text>
+    <text x="467" y="730" class="small">按接口契约处理写入，提供权威状态与回执</text>
   </g>
 
   <path d="M546 241 V321" class="line call"/>
@@ -91,15 +91,15 @@
   <path d="M341 418 V510" class="line call"/>
   <path d="M546 418 V510" class="line call"/>
   <path d="M751 418 V510" class="line call"/>
-  <text x="353" y="479" class="label">读资格与金额</text>
-  <text x="558" y="479" class="label">提交申请</text>
+  <text x="353" y="479" class="label">只读请求</text>
+  <text x="558" y="479" class="label">提交操作</text>
   <text x="763" y="479" class="label">查原操作</text>
   <path d="M341 584 V672" class="line dep"/>
   <path d="M546 584 V672" class="line dep"/>
   <path d="M686 584 V672" class="line dep"/>
   <path d="M807 672 V584" class="line dep"/>
-  <text x="352" y="632" class="label">查订单与规则</text>
-  <text x="558" y="632" class="label">幂等写</text>
+  <text x="352" y="632" class="label">读取数据与规则</text>
+  <text x="558" y="632" class="label">按幂等契约写入</text>
   <text x="698" y="632" class="label">状态查证</text>
   <text x="817" y="632" class="label">权威结果</text>
 
@@ -114,7 +114,7 @@
     <circle cx="870" cy="385" r="3.5" class="port"/>
     <circle cx="870" cy="548" r="3.5" class="port"/>
     <circle cx="870" cy="707" r="3.5" class="port"/>
-    <text x="963" y="186" class="label violet">观测平面 / 不参与资金判定</text>
+    <text x="963" y="186" class="label violet">观测平面 / 不参与业务判定</text>
     <text x="963" y="214" class="section">Trace、指标与告警</text>
     <rect x="961" y="232" width="261" height="113" rx="10" fill="#fff" stroke="#c5bbd8"/>
     <text x="978" y="258" class="name">采集与脱敏</text>
@@ -124,26 +124,26 @@
     <path d="M1092 345 V375" class="line signal send"/>
     <rect x="961" y="375" width="261" height="121" rx="10" fill="#fff" stroke="#c5bbd8"/>
     <text x="978" y="402" class="name">SLO / 全量指标</text>
-    <text x="978" y="426" class="small">示例：30 天报价结果可用率 99.9%</text>
-    <text x="978" y="449" class="small">99% 有效确认在 5 秒内有可查反馈</text>
+    <text x="978" y="426" class="small">及时反馈率与端到端延迟</text>
+    <text x="978" y="449" class="small">业务完成率与待核实存量</text>
     <text x="978" y="472" class="small">以全量指标计算，不用抽样 trace</text>
     <path d="M1092 496 V526" class="line signal send"/>
     <rect x="961" y="526" width="261" height="121" rx="10" fill="#fff" stroke="#c5bbd8"/>
     <text x="978" y="553" class="name">告警 / 分开处理</text>
     <text x="978" y="577" class="small">SLO 错误预算消耗速率</text>
     <text x="978" y="600" class="small">待核实存量与最老任务年龄</text>
-    <text x="978" y="623" class="small">越权或重复资金动作单独告警</text>
+    <text x="978" y="623" class="small">越权或重复执行单独告警</text>
     <rect x="961" y="675" width="261" height="77" rx="10" fill="#e4dbf1"/>
-    <text x="978" y="707" class="name violet">观测不是业务真相</text>
-    <text x="978" y="731" class="small">业务操作与审计证据另行持久化</text>
+    <text x="978" y="707" class="name violet">观测不代替业务结果</text>
+    <text x="978" y="731" class="small">操作记录与审计信息另行保存</text>
   </g>
 
   <rect x="40" y="802" width="1200" height="113" rx="15" fill="#fff" stroke="#c9d5dd"/>
   <rect x="60" y="819" width="92" height="27" rx="13.5" fill="#e6f3ec"/>
-  <text x="106" y="837" class="label accent" text-anchor="middle">故障演练</text>
-  <text x="168" y="839" class="name">O-1024 / 199 元：写请求超时，不判定退款失败</text>
-  <text x="62" y="866" class="sub">容量不足时，先收紧报价和新写；给已有操作保留查证预算。用原 operation_id 查权威状态，不换键重提。</text>
-  <text x="62" y="892" class="sub">暂时查不到就显示「待核实」并后台对账；可计为合格状态反馈，但不是「已受理」或「退款成功」。</text>
+  <text x="106" y="837" class="label accent" text-anchor="middle">故障分支</text>
+  <text x="168" y="839" class="name">写请求超时，意味着结果未知，不等于操作失败</text>
+  <text x="62" y="866" class="sub">容量不足时，收紧新查询和新写入，给已有操作保留查证预算。按原操作编号查询，不换键重提。</text>
+  <text x="62" y="892" class="sub">暂时查不到就反馈「待核实」，并保留后续核对记录；及时反馈不等于操作已生效。</text>
 
   <text x="40" y="950" class="label">图例</text>
   <path d="M89 945 H121" class="line call"/>
@@ -153,8 +153,8 @@
   <path d="M485 945 H517" class="line signal send"/>
   <text x="528" y="950" class="small">遥测汇聚与指标评估</text>
   <path d="M40 970 H1240" stroke="#d3dde4"/>
-  <text x="40" y="1000" class="label">出处</text>
-  <a href="../09-生产化、安全与稳定性.md"><text x="90" y="1000" class="small">专题 09 · 第 01–03、06–07、11–15 题</text></a>
+  <text x="40" y="1000" class="label">设计参考</text>
+  <a href="../09-生产化、安全与稳定性.md"><text x="110" y="1000" class="small">专题 09 · 第 01–03、06–07、11–15 题</text></a>
   <a href="https://sre.google/sre-book/handling-overload/"><text x="402" y="1000" class="small">Google SRE · Handling Overload</text></a>
   <a href="https://opentelemetry.io/docs/concepts/signals/traces/"><text x="662" y="1000" class="small">OpenTelemetry · Traces</text></a>
   <text x="1240" y="1000" class="small" text-anchor="end">练习架构与指标，并非生产实测</text>

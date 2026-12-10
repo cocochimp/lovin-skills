@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="zh-CN">
 <meta charset="utf-8">
-<title>退款 Agent：可恢复执行的 Harness</title>
+<title>Agent Harness：受控执行与故障恢复</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f7f8fa}svg{display:block;width:1280px;height:1080px;color:#192a39;font:16px "PingFang SC","Noto Sans CJK SC",sans-serif}text{fill:currentColor}.title{font-size:34px;font-weight:700}.section{font-size:18px;font-weight:700}.heading{font-size:19px;font-weight:700}.sub{font-size:15px;fill:#3d5263}.tag{font-size:14px;font-weight:600;letter-spacing:.4px}.foot{font-size:14px;fill:#455b6c}.card{fill:#fff;stroke:#b7c6d3;stroke-width:1.2}.line{fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}.gray{stroke:#586d7e;marker-end:url(#gray)}.blue{stroke:#304987;marker-end:url(#blue)}.orange{stroke:#a65904;marker-end:url(#orange)}.red{stroke:#a23434;marker-end:url(#red);stroke-dasharray:6 5}.orange-text{fill:#804800}.red-text{fill:#8d2626}a text{fill:#304987;text-decoration:underline}
 </style>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1080" role="img" aria-labelledby="title desc">
-  <title id="title">退款 Agent：可恢复执行的 Harness</title>
-  <desc id="desc">模型只给出工具提议。运行时保存检查点，由状态机和权限网关决定能否调用工具。用户确认后才能幂等提交；超时恢复时先查业务回执。</desc>
+  <title id="title">Agent Harness：受控执行与故障恢复</title>
+  <desc id="desc">教学逻辑视图。模型只给出工具提议。运行时保存检查点，由状态机和权限网关决定能否调用工具。有副作用的操作经人工确认后才幂等提交；恢复时若结果未知，先查询外部服务回执。</desc>
   <defs>
     <marker id="gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#586d7e"/></marker>
     <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#304987"/></marker>
@@ -16,19 +16,19 @@
   </defs>
   <rect width="1280" height="1080" fill="#F7F8FA"/>
   <text x="40" y="43" class="tag" fill="#304987">AGENT 面试题集  /  07 HARNESS 工程</text>
-  <text x="40" y="91" class="title">退款 Agent：可恢复执行的 Harness</text>
-  <text x="40" y="120" class="sub">示例逻辑视图，不对应厂商内部架构 · 检查点证明流程走到哪儿，业务回执证明退款是否成功。</text>
+  <text x="40" y="91" class="title">Agent Harness：受控执行与故障恢复</text>
+  <text x="40" y="120" class="sub">教学逻辑视图 · 检查点记录流程进度，有副作用的操作以外部服务回执核验结果。</text>
 
   <rect x="40" y="151" width="1200" height="94" rx="16" fill="#E6F0F7"/>
   <text x="64" y="185" class="section">入口</text>
   <text x="64" y="211" class="sub">已登录用户</text>
   <rect x="400" y="165" width="480" height="63" rx="12" class="card"/>
-  <text x="640" y="191" text-anchor="middle" class="heading">「我要退订单 O-1024 的 199 元」</text>
+  <text x="640" y="191" text-anchor="middle" class="heading">「请更新共享任务的配置」</text>
   <text x="640" y="214" text-anchor="middle" class="sub">入口绑定用户身份与任务 ID，不采用模型补填的身份</text>
 
   <rect x="40" y="274" width="1200" height="490" rx="16" fill="#E9EDF9"/>
   <text x="64" y="306" class="section">执行控制层</text>
-  <text x="1188" y="306" class="sub" text-anchor="end">策略边界：模型不能直接访问退款写接口</text>
+  <text x="1188" y="306" class="sub" text-anchor="end">策略边界：模型不能直接访问外部写接口</text>
   <path d="M640 228 V329" class="line gray"/>
   <rect x="86" y="330" width="236" height="100" rx="12" class="card"/>
   <text x="105" y="360" class="heading">模型适配器</text>
@@ -36,12 +36,12 @@
   <text x="105" y="407" class="sub">读取经过裁剪的观察结果</text>
   <rect x="400" y="330" width="480" height="100" rx="12" class="card"/>
   <text x="420" y="360" class="heading">Harness 运行时</text>
-  <text x="420" y="384" class="sub">以状态机为准：调度、校验参数、检查权限与任务预算</text>
-  <text x="420" y="407" class="sub">暂停或恢复由运行时处理；不让模型自行决定是否重放写操作</text>
+  <text x="420" y="384" class="sub">按状态机调度，校验参数、权限和任务预算</text>
+  <text x="420" y="407" class="sub">负责暂停和恢复，不让模型自行重放写操作</text>
   <path d="M400 359 H322" class="line blue"/>
   <path d="M322 402 H400" class="line blue"/>
   <rect x="958" y="330" width="236" height="100" rx="12" class="card"/>
-  <text x="978" y="360" class="heading">持久状态与回执索引</text>
+  <text x="978" y="360" class="heading">检查点与回执索引</text>
   <text x="978" y="384" class="sub">阶段、确认凭证、操作 ID</text>
   <text x="978" y="407" class="sub">重启后读取，不凭聊天记录猜</text>
   <path d="M880 359 H958" class="line gray"/>
@@ -49,24 +49,24 @@
   <path d="M640 430 V460 H210 V505" class="line blue"/>
   <text x="380" y="453" class="tag">新任务</text>
   <path d="M640 430 V482 H1068 V505" class="line blue"/>
-  <text x="816" y="474" class="tag">恢复时若提交结果未知，先查证</text>
+  <text x="816" y="474" class="tag">恢复时若提交结果未知，先查询</text>
 
   <rect x="86" y="506" width="248" height="109" rx="12" class="card"/>
   <rect x="374" y="506" width="248" height="109" rx="12" class="card"/>
   <rect x="662" y="506" width="248" height="109" rx="12" class="card"/>
   <rect x="950" y="506" width="244" height="109" rx="12" class="card"/>
-  <text x="105" y="537" class="heading">01 查订单与规则</text>
-  <text x="105" y="562" class="sub">校验订单归属，取有效政策</text>
-  <text x="105" y="587" class="sub">得到可退金额：199 元</text>
-  <text x="393" y="537" class="heading">02 出示报价并等待确认</text>
-  <text x="393" y="562" class="sub">确认绑定身份、订单及金额</text>
-  <text x="393" y="587" class="sub">金额或规则变更需重新确认</text>
+  <text x="105" y="537" class="heading">01 查资源与规则</text>
+  <text x="105" y="562" class="sub">核验资源访问权限，读取规则</text>
+  <text x="105" y="587" class="sub">获取当前配置与资源版本</text>
+  <text x="393" y="537" class="heading">02 提议并等待人工确认</text>
+  <text x="393" y="562" class="sub">确认绑定身份、目标和参数</text>
+  <text x="393" y="587" class="sub">参数或规则变更需重新确认</text>
   <text x="681" y="537" class="heading">03 幂等提交</text>
-  <text x="681" y="562" class="sub">先落操作记录，再调用网关</text>
-  <text x="681" y="587" class="sub">同意图重试保持同一幂等键</text>
-  <text x="969" y="537" class="heading">04 查证并告知</text>
-  <text x="969" y="562" class="sub">对齐退款服务的权威结果</text>
-  <text x="969" y="587" class="sub">无证据则显示待核实</text>
+  <text x="681" y="562" class="sub">先保存操作 ID，再调用网关</text>
+  <text x="681" y="587" class="sub">按契约用原参数和原键重试</text>
+  <text x="969" y="537" class="heading">04 核验并告知</text>
+  <text x="969" y="562" class="sub">以外部服务的结果为准</text>
+  <text x="969" y="587" class="sub">结果未知则标为待核实</text>
   <path d="M334 560 H374" class="line blue"/>
   <path d="M622 560 H662" class="line blue"/>
   <text x="642" y="546" class="foot" text-anchor="middle">通过</text>
@@ -74,22 +74,22 @@
   <rect x="374" y="657" width="448" height="69" rx="12" fill="#fdf5f3" stroke="#dbb9b7"/>
   <path d="M496 615 V657" class="line red"/>
   <text x="393" y="684" class="tag red-text">未确认 / 确认失效 → 停在待确认或结束，不写入</text>
-  <text x="393" y="708" class="sub">收到有效确认后，仍须复核归属、金额及操作状态。</text>
+  <text x="393" y="708" class="sub">收到有效确认后，仍须复核权限、参数和资源状态。</text>
 
   <rect x="40" y="802" width="1200" height="128" rx="16" fill="#FBF0DF"/>
-  <text x="400" y="833" class="section">工具与权威业务系统</text>
+  <text x="400" y="833" class="section">工具与外部服务</text>
   <rect x="86" y="850" width="248" height="53" rx="12" class="card"/>
   <rect x="650" y="850" width="544" height="53" rx="12" class="card"/>
-  <text x="210" y="883" text-anchor="middle" class="heading">订单 API / 规则检索</text>
-  <text x="922" y="883" text-anchor="middle" class="heading">退款服务：写入申请 / 查询状态</text>
+  <text x="210" y="883" text-anchor="middle" class="heading">资源 API / 规则检索</text>
+  <text x="922" y="883" text-anchor="middle" class="heading">外部服务：执行操作 / 查询状态</text>
   <path d="M150 615 V850" class="line orange"/>
   <path d="M237 850 V615" class="line orange"/>
   <path d="M846 615 V850" class="line orange"/>
   <path d="M1194 572 H1229 V887 H1194" class="line orange"/>
   <path d="M1177 850 V615" class="line orange"/>
-  <text x="260" y="787" class="tag orange-text">返回订单与政策</text>
+  <text x="260" y="787" class="tag orange-text">返回资源与规则</text>
   <text x="861" y="787" class="tag orange-text">幂等写入</text>
-  <text x="1048" y="787" class="tag orange-text">回执或状态结果</text>
+  <text x="1048" y="787" class="tag orange-text">回执或查询结果</text>
   <text x="1158" y="833" class="foot orange-text" text-anchor="end">右侧外线为状态查询</text>
 
   <text x="42" y="970" class="tag">图例</text>
@@ -97,9 +97,9 @@
   <path d="M316 965 H360" class="line blue"/><text x="375" y="971" class="foot">编排与提议</text>
   <path d="M512 965 H556" class="line orange"/><text x="570" y="971" class="foot">工具调用 / 结果</text>
   <path d="M748 965 H792" class="line red"/><text x="806" y="971" class="foot">拦截分支</text>
-  <text x="42" y="1013" class="foot">设计参考（不作面经频次证据）：</text>
-  <a href="https://www.anthropic.com/research/effective-harnesses-for-long-running-agents"><text x="286" y="1013" class="foot">Anthropic：长运行任务的跨会话交接与验收</text></a>
-  <a href="https://docs.stripe.com/api/idempotent_requests"><text x="624" y="1013" class="foot">Stripe：幂等键适用范围与时效</text></a>
-  <text x="42" y="1044" class="foot">假设：后端支持按操作 ID 查询、约定期限内幂等；过期又无法确认结果时转人工核实，不盲目重试。</text>
+  <text x="42" y="1013" class="foot">延伸阅读</text>
+  <a href="https://www.anthropic.com/research/effective-harnesses-for-long-running-agents"><text x="123" y="1013" class="foot">Anthropic：长运行任务的跨会话交接与验收</text></a>
+  <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/"><text x="465" y="1013" class="foot">AWS Builders’ Library：幂等 API 与安全重试</text></a>
+  <text x="42" y="1044" class="foot">假设：外部服务支持按操作 ID 查询，并在约定期限内保证幂等。超过期限且结果不明时，转人工核实。</text>
 </svg>
 </html>

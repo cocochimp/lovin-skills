@@ -7,7 +7,7 @@
 </style>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 960" role="img" aria-labelledby="title desc">
  <title id="title">RAG：从文档入库到带引用回答</title>
- <desc id="desc">离线保留权限、版本和章节元数据；在线先按身份与版本限制可见内容，再混合检索、重排和生成。证据不足时澄清或拒答。</desc>
+ <desc id="desc">RAG 逻辑视图。离线解析文档并发布索引；在线在获授权的有效版本内召回、重排，组装片段并生成带引用的回答。资料不足时澄清或拒答，实时状态以数据服务为准。</desc>
  <defs>
   <marker id="gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#586d7e"/></marker>
   <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#304987"/></marker>
@@ -17,50 +17,50 @@
  <rect width="1280" height="960" fill="#F7F8FA"/>
  <text x="40" y="42" class="tag">AGENT 面试题集  /  04 RAG 与知识检索</text>
  <text x="40" y="90" class="title">RAG：从文档入库到带引用回答</text>
- <text x="40" y="119" class="sub">示例问题：「拆封耳机还能七天无理由退吗？」图中规则版本、权限设计与候选条数仅作教学示例。</text>
+ <text x="40" y="119" class="sub">逻辑视图：在授权的文档范围内检索有效版本，将相关片段交给模型，并核对引用。</text>
 
  <rect x="40" y="150" width="1200" height="207" rx="16" fill="#E6F3EC"/>
  <text x="64" y="189" class="section">离线入库</text>
- <text x="1208" y="189" class="sub" text-anchor="end">文档更新或撤回后，索引及缓存需要跟随版本切换</text>
+ <text x="1208" y="189" class="sub" text-anchor="end">文档更新或撤回后，同步处理索引版本与缓存</text>
  <rect x="74" y="216" width="238" height="108" rx="12" class="card"/>
  <rect x="365" y="216" width="238" height="108" rx="12" class="card"/>
  <rect x="656" y="216" width="238" height="108" rx="12" class="card"/>
  <rect x="947" y="216" width="238" height="108" rx="12" class="card"/>
- <text x="94" y="248" class="heading">01 权威源</text><text x="94" y="273" class="sub">售后政策 2026.12 版</text><text x="94" y="299" class="sub">附权限范围和生效时间</text>
- <text x="385" y="248" class="heading">02 解析与切分</text><text x="385" y="273" class="sub">保留标题、章节和来源定位</text><text x="385" y="299" class="sub">不把商品例外条件切丢</text>
+ <text x="94" y="248" class="heading">01 权威文档</text><text x="94" y="273" class="sub">记录文档 ID 与版本</text><text x="94" y="299" class="sub">附权限范围和生效时间</text>
+ <text x="385" y="248" class="heading">02 解析与切分</text><text x="385" y="273" class="sub">保留标题、章节和原文定位</text><text x="385" y="299" class="sub">将必要条件与例外放在一起</text>
  <text x="676" y="248" class="heading">03 建索引</text><text x="676" y="273" class="sub">文本建倒排，片段做向量化</text><text x="676" y="299" class="sub">两路共享 ID 和权限元数据</text>
- <text x="967" y="248" class="heading">04 发布索引</text><text x="967" y="273" class="sub">应用读获准的有效版本</text><text x="967" y="299" class="sub">保留版本与源文件的映射</text>
+ <text x="967" y="248" class="heading">04 发布索引</text><text x="967" y="273" class="sub">两路索引对齐发布版本</text><text x="967" y="299" class="sub">保留版本与源文件的映射</text>
  <path d="M312 267 H365" class="line gray"/><path d="M603 267 H656" class="line gray"/><path d="M894 267 H947" class="line gray"/>
 
  <rect x="40" y="402" width="1200" height="358" rx="16" fill="#E9EDF9"/>
  <text x="64" y="441" class="section">在线问答</text>
- <text x="1208" y="441" class="sub" text-anchor="end">不把无权检索到的片段交给重排器或模型</text>
+ <text x="1208" y="441" class="sub" text-anchor="end">无权查看的片段不交给重排器或模型</text>
  <path d="M1066 324 V380 H484 V475" class="line orange"/>
  <text x="635" y="372" class="tag" style="fill:#804800">在线检索读取已发布索引</text>
  <rect x="74" y="475" width="238" height="127" rx="12" class="card"/>
  <rect x="365" y="475" width="238" height="127" rx="12" class="card"/>
  <rect x="656" y="475" width="238" height="127" rx="12" class="card"/>
  <rect x="947" y="475" width="238" height="127" rx="12" class="card"/>
- <text x="94" y="508" class="heading">01 提取检索条件</text><text x="94" y="535" class="sub">保留「耳机」「拆封」</text><text x="94" y="560" class="sub">服务端绑定用户权限</text><text x="94" y="584" class="sub">按请求时间确定有效版本</text>
- <text x="385" y="508" class="heading">02 双路召回</text><text x="385" y="535" class="sub">按权限和版本限制候选</text><text x="385" y="560" class="sub">BM25 命中「七天无理由」</text><text x="385" y="584" class="sub">向量补足「已拆包装」等说法</text>
- <text x="676" y="508" class="heading">03 合并与重排</text><text x="676" y="535" class="sub">示例：RRF 合并两份排序</text><text x="676" y="560" class="sub">对候选评估问句与条款匹配</text><text x="676" y="584" class="sub">30 条候选 → 最相关的 5 条</text>
- <text x="967" y="508" class="heading">04 生成与证据核对</text><text x="967" y="535" class="sub">用片段回答，保留出处</text><text x="967" y="560" class="sub">核对引用是否支持结论</text><text x="967" y="584" class="sub">引用存在不等于结论正确</text>
+ <text x="94" y="508" class="heading">01 提取检索条件</text><text x="94" y="535" class="sub">保留查询中的术语和约束</text><text x="94" y="560" class="sub">服务端绑定用户权限</text><text x="94" y="584" class="sub">按适用时间确定文档版本</text>
+ <text x="385" y="508" class="heading">02 双路召回</text><text x="385" y="535" class="sub">按权限和版本限制候选</text><text x="385" y="560" class="sub">BM25 按词项匹配</text><text x="385" y="584" class="sub">向量按语义相似度匹配</text>
+ <text x="676" y="508" class="heading">03 融合与重排</text><text x="676" y="535" class="sub">按片段 ID 去重，融合排序</text><text x="676" y="560" class="sub">重排精判查询与片段的相关性</text><text x="676" y="584" class="sub">选出供模型使用的片段</text>
+ <text x="967" y="508" class="heading">04 生成与引用校验</text><text x="967" y="535" class="sub">按预算组装片段与引用 ID</text><text x="967" y="560" class="sub">模型依据片段生成答案</text><text x="967" y="584" class="sub">核对引用能否支持结论</text>
  <path d="M312 540 H365" class="line blue"/><path d="M603 540 H656" class="line blue"/><path d="M894 540 H947" class="line blue"/>
  <rect x="74" y="659" width="530" height="64" rx="12" fill="#fff6f4" stroke="#dbb9b7"/>
  <rect x="656" y="659" width="529" height="64" rx="12" class="card"/>
  <path d="M1010 602 V633 H340 V659" class="line red"/>
  <path d="M1066 602 V659" class="line blue"/>
- <text x="94" y="686" class="tag red-text">证据不足 / 条款冲突 → 澄清商品类别、拒答或转人工</text><text x="94" y="708" class="sub">不把“没找到规则”说成“不能退”。</text>
- <text x="676" y="686" class="tag">有可用且一致的证据 → 返回结论 + 可定位的条款引用</text><text x="676" y="708" class="sub">政策解释不等于完成退款，也不代替订单服务判断。</text>
+ <text x="94" y="686" class="tag red-text">资料不足或冲突 → 澄清条件、拒答或转复核</text><text x="94" y="708" class="sub">未找到支持材料，不代表结论为否。</text>
+ <text x="676" y="686" class="tag">资料可靠且足够 → 返回结论和可定位的引用</text><text x="676" y="708" class="sub">文档说明不替代实时查询；当前状态以数据服务为准。</text>
 
  <rect x="40" y="784" width="1200" height="76" rx="16" fill="#FBF0DF"/>
  <text x="65" y="815" class="section">答错时怎么定位</text>
- <text x="65" y="841" class="sub">候选无正确条款 → 查入库、查询与召回；候选有但进不了前 5 → 查重排；已进模型仍答错 → 查上下文和生成。</text>
+ <text x="65" y="841" class="sub">候选缺正确片段 → 查入库与召回；候选有但排名低 → 查重排；排名足够却没注入 → 查组装；已注入仍答错 → 查生成。</text>
  <path d="M42 893 H84" class="line gray"/><text x="96" y="898" class="foot">入库</text>
  <path d="M191 893 H233" class="line orange"/><text x="245" y="898" class="foot">索引读取</text>
  <path d="M371 893 H413" class="line blue"/><text x="425" y="898" class="foot">请求主链</text>
- <path d="M550 893 H592" class="line red"/><text x="604" y="898" class="foot">证据不足分支</text>
- <text x="42" y="933" class="foot">工程参考：</text>
+ <path d="M550 893 H592" class="line red"/><text x="604" y="898" class="foot">资料不足或冲突</text>
+ <text x="42" y="933" class="foot">设计参考：</text>
  <a href="https://arxiv.org/abs/2005.11401"><text x="124" y="933" class="foot">Lewis 等：Retrieval-Augmented Generation</text></a>
  <a href="https://www.elastic.co/docs/solutions/search/hybrid-search"><text x="469" y="933" class="foot">Elastic：Hybrid search / RRF</text></a>
 </svg>

@@ -58,7 +58,7 @@
   <text x="66" y="214" class="layer">请求与分词</text>
   <rect x="246" y="167" width="376" height="74" rx="12" class="card"/>
   <text x="266" y="197" class="heading">请求文本</text>
-  <text x="266" y="224" class="body">例如：「订单状态怎么查？」</text>
+  <text x="266" y="224" class="body">系统指令、历史消息和当前请求</text>
   <rect x="753" y="167" width="405" height="74" rx="12" class="card"/>
   <text x="773" y="197" class="heading">Tokenizer｜Token 化</text>
   <text x="773" y="224" class="body">按模型分词规则，将完整 Prompt 转为 Token ID。</text>
@@ -99,7 +99,7 @@
   <text x="266" y="715" class="body">遇 EOS 或输出预算用尽，结束流。</text>
   <rect x="854" y="644" width="304" height="80" rx="12" class="card"/>
   <text x="874" y="671" class="heading">用户端</text>
-  <text x="874" y="695" class="body">随流收到 t₁、t₂、t₃ … 对应的文本</text>
+  <text x="874" y="695" class="body">接收文本增量（如 HTTP SSE）</text>
   <text x="874" y="715" class="small">流事件与 Token 不一定一一对应。</text>
 
   <path class="flow request" d="M622 209H753"/>
@@ -152,8 +152,8 @@
   <path class="flow cache" d="M491 905H528"/>
   <text x="541" y="911" class="small">K/V 读写</text>
   <path d="M44 927H1236" stroke="#d8e0e6"/>
-  <text x="44" y="953" class="small">证据：</text>
-  <a href="../02-大模型应用基础.md"><text x="93" y="953" class="source">题集 02 · 题 02 / 03 / 04 / 15</text></a>
+  <text x="44" y="953" class="small">设计参考：</text>
+  <a href="../02-大模型应用基础.md"><text x="128" y="953" class="source">题集 02 · 题 02 / 03 / 04 / 15</text></a>
   <a href="https://github.com/huggingface/transformers/blob/main/docs/source/en/kv_cache.md"><text x="369" y="953" class="source">Hugging Face Transformers：Cache strategies</text></a>
   <text x="44" y="978" class="small muted">示例为单序列、无前缀缓存命中；本图不代表任何推理引擎的内部实现。</text>
 </svg>

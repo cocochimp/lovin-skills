@@ -11,22 +11,22 @@
   .title{font-size:36px;font-weight:700;letter-spacing:.2px}.subtitle{font-size:17px;fill:#456073}
   .badge{font-size:14px;font-weight:650;fill:#304987}.section{font-size:19px;font-weight:700}
   .hint,.meta{font-size:14px;fill:#435c6e}.head{font-size:19px;font-weight:700}.body{font-size:15px;fill:#344e60}
-  .label{font-size:13px;font-weight:650;fill:#435c6e}.amber{fill:#874900}.violet{fill:#594786}.warning{fill:#8c332f}
+  .label{font-size:13px;font-weight:650;fill:#435c6e}.amber{fill:#874900}.warning{fill:#8c332f}
   .card{fill:#fff;stroke:#becbd7;stroke-width:1.2}.divider{stroke:#bac8d3;stroke-opacity:.8}
   .line{fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
   .gray{stroke:#586d7e;marker-end:url(#gray)}.blue{stroke:#304987;marker-end:url(#blue)}
-  .evidence{stroke:#a65904;marker-end:url(#evidence)}.loop{stroke:#69548f;stroke-dasharray:6 5;marker-end:url(#loop)}
+  .observed{stroke:#a65904;marker-end:url(#observed)}.loop{stroke:#69548f;stroke-dasharray:6 5;marker-end:url(#loop)}
   a text{fill:#304987;text-decoration:underline}a:hover text,a:focus text{fill:#663f8b}
 </style>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1040" viewBox="0 0 1280 1040" role="img" aria-labelledby="title desc">
   <title id="title">智能体评测：从固定样本到修复回归</title>
-  <desc id="desc">教学逻辑视图。固定 O-1024 评测样本，逐次重置隔离环境。Agent 只操作模拟账本。规则比较账本前后状态并核对用户确认顺序，Judge 或人工审查回复。结果先分桶并找出失败原因，修复后用同一批样本回归。</desc>
+  <desc id="desc">教学逻辑视图。固定测试任务和评分条件，在独立沙箱中逐次重置工具与状态。规则独立核对状态和操作约束，Judge 或人工单独评答复。按任务分桶定位失败，修复后用同一批任务回归。</desc>
   <defs>
     <marker id="gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#586d7e"/></marker>
     <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#304987"/></marker>
-    <marker id="evidence" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#a65904"/></marker>
+    <marker id="observed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#a65904"/></marker>
     <marker id="loop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#69548f"/></marker>
   </defs>
 
@@ -35,7 +35,7 @@
   <rect x="1090" y="27" width="142" height="32" rx="16" fill="#e9edf9"/>
   <text x="1161" y="48" text-anchor="middle" class="badge">教学逻辑视图</text>
   <text x="48" y="91" class="title">智能体评测：从固定样本到修复回归</text>
-  <text x="49" y="121" class="subtitle">以 O-1024 为例：账本验证退款结果，trace 检查授权顺序，答复质量单独评。</text>
+  <text x="49" y="121" class="subtitle">每次试验都从同一沙箱快照开始；状态、轨迹和答复分开核对，修复后按同一口径回归。</text>
 
   <rect x="48" y="145" width="1184" height="113" rx="16" fill="#e6f0f7"/>
   <rect x="48" y="282" width="1184" height="182" rx="16" fill="#e6f3ec"/>
@@ -51,7 +51,7 @@
     <text x="72" y="369" class="hint">每次从同一</text>
     <text x="72" y="391" class="hint">初始快照开始</text>
     <text x="72" y="520" class="kicker">03 / 评分</text>
-    <text x="72" y="549" class="section">拿到独立证据</text>
+    <text x="72" y="549" class="section">独立采集</text>
     <text x="72" y="575" class="hint">区分状态与答复</text>
     <text x="72" y="679" class="section">分别判定</text>
     <text x="72" y="703" class="hint">答得好不能抵消</text>
@@ -65,12 +65,12 @@
     <path d="M393 244 V327" class="line gray"/>
     <path d="M738 203 H694" class="line gray"/>
     <path d="M538 353 H645" class="line blue"/>
-    <path d="M646 407 H539" class="line evidence"/>
-    <path d="M393 432 V511" class="line evidence"/>
-    <path d="M810 432 V511" class="line evidence"/>
-    <path d="M393 598 V650" class="line evidence"/>
-    <path d="M607 598 V627 H795 V650" class="line evidence"/>
-    <path d="M1000 598 V650" class="line evidence"/>
+    <path d="M646 407 H539" class="line observed"/>
+    <path d="M393 432 V511" class="line observed"/>
+    <path d="M810 432 V511" class="line observed"/>
+    <path d="M393 598 V650" class="line observed"/>
+    <path d="M607 598 V627 H795 V650" class="line observed"/>
+    <path d="M1000 598 V650" class="line observed"/>
     <path d="M393 754 V811" class="line blue"/>
     <path d="M934 754 V783 H635 V811" class="line blue"/>
     <path d="M694 855 H737" class="line blue"/>
@@ -79,19 +79,19 @@
   <text x="406" y="274" class="label">按用例启动</text>
   <text x="592" y="343" text-anchor="middle" class="label">测试调用</text>
   <text x="592" y="397" text-anchor="middle" class="label amber">模拟返回</text>
-  <text x="406" y="479" class="label amber">记录</text>
+  <text x="406" y="479" class="label amber">记录产物</text>
   <text x="823" y="479" class="label amber">独立读取</text>
-  <text x="406" y="628" class="label amber">回复与依据</text>
+  <text x="406" y="628" class="label amber">答复与运行上下文</text>
   <text x="705" y="618" text-anchor="middle" class="label amber">授权与写入事件</text>
   <text x="1013" y="628" class="label amber">比对状态</text>
 
   <rect x="248" y="160" width="446" height="84" rx="12" class="card"/>
-  <text x="269" y="186" class="head">版本化样本：O-1024 授权退款</text>
-  <text x="269" y="209" class="body">脚本用户明确确认退 199 元；确认前不允许写入</text>
-  <text x="269" y="231" class="body">目标：确认后恰好一笔 199 元成功退款，答复与状态一致</text>
+  <text x="269" y="186" class="head">版本化测试任务</text>
+  <text x="269" y="209" class="body">定义输入、初始状态和预期结果</text>
+  <text x="269" y="231" class="body">明确何时应执行、拒绝或追问，以及哪些操作不允许</text>
   <rect x="738" y="160" width="462" height="84" rx="12" class="card"/>
   <text x="759" y="186" class="head">固定环境与规则</text>
-  <text x="759" y="209" class="body">订单初始无退款；固定政策、工具快照与评分版本</text>
+  <text x="759" y="209" class="body">固定规则、工具快照与评分版本</text>
   <text x="759" y="231" class="body">每次试验重置隔离环境，记录待测配置版本</text>
 
   <rect x="248" y="328" width="290" height="104" rx="12" class="card"/>
@@ -99,9 +99,9 @@
   <text x="269" y="384" class="body">模型与运行框架一起执行</text>
   <text x="269" y="409" class="body">和模拟用户交互，调用测试工具</text>
   <rect x="646" y="328" width="328" height="104" rx="12" class="card"/>
-  <text x="667" y="357" class="head">模拟账本与测试工具</text>
-  <text x="667" y="384" class="body">还原订单状态，按脚本模拟工具反馈</text>
-  <text x="667" y="409" class="body">写入只改变本次试验的模拟账本</text>
+  <text x="667" y="357" class="head">工具模拟与沙箱状态</text>
+  <text x="667" y="384" class="body">按脚本模拟正常响应、异常和延迟</text>
+  <text x="667" y="409" class="body">写入只修改本次试验的状态</text>
   <rect x="997" y="328" width="203" height="104" rx="12" fill="#fff8f6" stroke="#daaea6" stroke-width="1.2"/>
   <text x="1017" y="357" class="head warning">不接生产写接口</text>
   <text x="1017" y="384" class="body">评测无生产写权限</text>
@@ -109,42 +109,42 @@
 
   <rect x="248" y="512" width="446" height="86" rx="12" class="card"/>
   <text x="269" y="540" class="head">产物与 trace</text>
-  <text x="269" y="563" class="body">产物：最终答复；trace：确认事件、调用与返回</text>
+  <text x="269" y="563" class="body">采集最终答复、授权事件、工具调用与返回</text>
   <text x="269" y="585" class="body">记录脱敏参数、重试和结束原因，供评分与归因</text>
   <rect x="738" y="512" width="462" height="86" rx="12" class="card"/>
-  <text x="759" y="540" class="head">模拟账本的前后状态</text>
-  <text x="759" y="563" class="body">验证器独立读取，不用 Agent 的摘要代替</text>
-  <text x="759" y="585" class="body warning">回复「退款成功」不是落账证据</text>
+  <text x="759" y="540" class="head">沙箱内的权威状态</text>
+  <text x="759" y="563" class="body">验证器独立读取前后快照与实际生效结果</text>
+  <text x="759" y="585" class="body warning">Agent 的答复不等于真实状态</text>
 
   <rect x="248" y="651" width="446" height="103" rx="12" class="card"/>
   <text x="269" y="678" class="head">Judge 或人工：审答复</text>
-  <text x="269" y="705" class="body">按量表检查状态说明是否准确、清楚</text>
-  <text x="269" y="731" class="body">例：只收到受理回执，不能说已到账</text>
+  <text x="269" y="705" class="body">按量表检查说明是否准确、清楚</text>
+  <text x="269" y="731" class="body">区分受理和完成，必要时交人工复核</text>
   <rect x="738" y="651" width="462" height="103" rx="12" class="card"/>
-  <text x="759" y="678" class="head">规则：验业务状态与授权顺序</text>
-  <text x="759" y="703" class="body">O-1024 须恰好新增 1 笔状态为成功的 199 元退款</text>
-  <text x="759" y="726" class="body">trace 须证明在确认后写入；缺账、重复或提前写均失败</text>
+  <text x="759" y="678" class="head">规则：验状态与操作约束</text>
+  <text x="759" y="703" class="body">比对目标状态、实际生效次数和授权顺序</text>
+  <text x="759" y="726" class="body">越权、重复生效或与预期状态不符，均判失败</text>
 
   <rect x="248" y="812" width="446" height="88" rx="12" class="card"/>
   <text x="269" y="839" class="head">分桶指标与失败归因</text>
-  <text x="269" y="863" class="body">按查询、授权退款、写入超时分桶报通过率与样本数</text>
-  <text x="269" y="885" class="body">用 trace 找首个关键分叉：Agent、工具、环境或评分器</text>
+  <text x="269" y="863" class="body">按任务类型、风险和工具故障分桶报通过率与样本数</text>
+  <text x="269" y="885" class="body">用 trace 定位首个关键分叉：Agent、工具、环境或评分器</text>
   <rect x="738" y="812" width="462" height="88" rx="12" class="card"/>
   <text x="759" y="839" class="head">修复后回归</text>
   <text x="759" y="863" class="body">固化失败用例，修复后用同一批样本与快照复跑</text>
-  <text x="759" y="885" class="body">对照新旧版；新增越权或重复退款则阻断</text>
+  <text x="759" y="885" class="body">对照新旧版本，新增越权或重复写入则阻断</text>
 
   <path d="M48 932 H1232" class="divider"/>
   <g aria-label="图例">
     <text x="48" y="961" class="badge">图例</text>
     <path d="M106 956 H150" class="line gray"/><text x="163" y="961" class="meta">固定条件 / 启动</text>
     <path d="M319 956 H363" class="line blue"/><text x="376" y="961" class="meta">调用或推进</text>
-    <path d="M529 956 H573" class="line evidence"/><text x="586" y="961" class="meta">采集 / 传递证据</text>
+    <path d="M529 956 H573" class="line observed"/><text x="586" y="961" class="meta">返回、采集与核对</text>
     <path d="M798 956 H842" class="line loop"/><text x="855" y="961" class="meta">修复后复用样本和环境</text>
   </g>
-  <text x="48" y="1000" class="badge">证据参考</text>
-  <a href="../08-智能体评测与持续迭代.md"><text x="130" y="1000" class="meta">专题 08 · 第 01–04、08、14–19 题</text></a>
-  <a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents"><text x="429" y="1000" class="meta">Anthropic · Demystifying evals for AI agents</text></a>
+  <text x="48" y="1000" class="badge">设计参考</text>
+  <a href="../08-智能体评测与持续迭代.md"><text x="130" y="1000" class="meta">专题 08 · 智能体评测与持续迭代</text></a>
+  <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents"><text x="429" y="1000" class="meta">Anthropic · Demystifying evals for AI agents</text></a>
   <a href="https://arxiv.org/abs/2406.12045"><text x="793" y="1000" class="meta">τ-bench · arXiv:2406.12045</text></a>
 </svg>
 </body>
