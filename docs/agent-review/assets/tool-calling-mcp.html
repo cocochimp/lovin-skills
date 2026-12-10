@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>工具调用与 MCP｜教学逻辑视图</title>
+<style>
+  html,body{margin:0;background:#f7f8fa}
+  svg{display:block;max-width:100%;height:auto;font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;color:#192a39}
+  text{fill:currentColor} .kicker,.tag,.step,.label,.link{font-size:14px;font-weight:650}
+  .kicker{letter-spacing:2px;color:#34596b} .title{font-size:39px;font-weight:730;letter-spacing:-.5px}
+  .sub{font-size:17px;color:#40576a} .phase{font-size:18px;font-weight:700} .step{letter-spacing:1px}
+  .name{font-size:19px;font-weight:700} .body{font-size:15px;color:#40576a} .small{font-size:13px;color:#4b6070}
+  .start{text-anchor:start} .mid{text-anchor:middle} .mono{font-family:ui-monospace,"SF Mono",Menlo,"PingFang SC",monospace}
+  .panel{stroke-width:1} .card{fill:#fff;stroke:#c9d5df;stroke-width:1.2} .deny{fill:#fff7f5;stroke:#dfbbb1}
+  .route{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .init{color:#4e6678;stroke:#4e6678;marker-end:url(#a-init)}
+  .model{color:#304987;stroke:#304987;marker-end:url(#a-model)}
+  .tool{color:#9c4d07;stroke:#9c4d07;marker-end:url(#a-tool)}
+  .stop{color:#963f40;stroke:#963f40;stroke-dasharray:5 5;marker-end:url(#a-stop)}
+  .ink-init{color:#4e6678} .ink-model{color:#304987} .ink-tool{color:#9c4d07} .ink-stop{color:#963f40}
+  .link{color:#24557b;text-decoration:underline;text-underline-offset:3px} a:hover .link{color:#993f0b}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1030" viewBox="0 0 1280 1030" role="img" aria-labelledby="figure-title figure-desc">
+  <title id="figure-title">工具调用与 MCP：查询订单 O-1024</title>
+  <desc id="figure-desc">教学逻辑视图。Host 内的 MCP Client 先向 Server 初始化并发现工具。Host 给模型工具定义，模型仅提议调用。Host 放行后 Client 才调用 Server，查询订单服务并返回结构化结果。Host 将观察送回模型，模型据此答复。</desc>
+  <defs>
+    <marker id="a-init" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#4e6678"/></marker>
+    <marker id="a-model" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#304987"/></marker>
+    <marker id="a-tool" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#9c4d07"/></marker>
+    <marker id="a-stop" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#963f40"/></marker>
+  </defs>
+  <rect width="1280" height="1030" fill="#f7f8fa"/>
+  <path d="M 48 36 H 90" stroke="#397b8b" stroke-width="3" stroke-linecap="round"/>
+  <text x="48" y="62" class="kicker">面试题集 / 专题 03</text>
+  <text x="48" y="109" class="title">工具调用与 MCP：一笔订单怎么查</text>
+  <text x="48" y="142" class="sub">只读教学示例：用户问「订单 O-1024 现在是什么状态？」</text>
+  <rect x="1044" y="42" width="188" height="37" rx="18.5" fill="#e4eef2" stroke="#cbdde6"/>
+  <text x="1138" y="66" class="tag mid" fill="#34596b">教学逻辑视图</text>
+  <text x="1232" y="107" class="small" text-anchor="end">不对应真实厂商源码</text>
+
+  <g aria-label="阶段一，初始化与发现">
+    <rect class="panel" x="48" y="167" width="1184" height="166" rx="17" fill="#e6f0f7" stroke="#cfdee8"/>
+    <text x="69" y="197" class="step ink-init">01 / 会话准备</text>
+    <text x="69" y="226" class="phase">初始化与发现</text>
+    <text x="69" y="254" class="small">始于客户端</text>
+    <rect x="220" y="190" width="245" height="123" rx="12" class="card"/>
+    <text x="240" y="232" class="name">MCP Client</text>
+    <text x="240" y="259" class="body">在 Host 内管理协议会话</text>
+    <rect x="915" y="190" width="293" height="123" rx="12" class="card"/>
+    <text x="935" y="223" class="name">MCP Server</text>
+    <text x="935" y="249" class="body">声明 <tspan class="mono">tools</tspan> 能力</text>
+    <text x="935" y="276" class="body">暴露 <tspan class="mono">get_order</tspan> 等工具</text>
+    <path class="route init" d="M 465 205 H 915"/>
+    <text x="690" y="199" class="label mid ink-init">a　<tspan class="mono">initialize</tspan> 请求</text>
+    <path class="route init" d="M 915 230 H 465"/>
+    <text x="690" y="224" class="label mid ink-init">b　返回协议版本和能力</text>
+    <path class="route init" d="M 465 255 H 915"/>
+    <text x="690" y="249" class="label mid ink-init">c　<tspan class="mono">notifications/initialized</tspan></text>
+    <path class="route init" d="M 465 280 H 915"/>
+    <text x="690" y="274" class="label mid ink-init">d　<tspan class="mono">tools/list</tspan> 发现工具</text>
+    <path class="route init" d="M 915 305 H 465"/>
+    <text x="690" y="299" class="label mid ink-init">e　返回工具清单（含 <tspan class="mono">inputSchema</tspan>）</text>
+  </g>
+
+  <g aria-label="阶段二，模型接收定义并返回提议">
+    <rect class="panel" x="48" y="346" width="1184" height="143" rx="17" fill="#e9edf9" stroke="#d4ddee"/>
+    <text x="69" y="376" class="step ink-model">02 / 模型接口</text>
+    <text x="69" y="405" class="phase">声明与提议</text>
+    <text x="69" y="433" class="small">不是执行</text>
+    <rect x="220" y="368" width="245" height="100" rx="12" class="card"/>
+    <text x="240" y="399" class="name">Host · 客服应用</text>
+    <text x="240" y="425" class="body">只暴露本轮允许用的工具</text>
+    <text x="240" y="448" class="body">把定义转换为模型接口格式</text>
+    <rect x="915" y="368" width="293" height="100" rx="12" class="card"/>
+    <text x="935" y="399" class="name">模型</text>
+    <text x="935" y="425" class="body">只返回工具名和参数的提议</text>
+    <text x="935" y="448" class="body">不直连 MCP Server</text>
+    <path class="route model" d="M 465 405 H 915"/>
+    <text x="690" y="396" class="label mid ink-model">用户问题 + <tspan class="mono">get_order</tspan> 的工具 schema</text>
+    <path class="route model" d="M 915 448 H 465"/>
+    <text x="690" y="439" class="label mid ink-model">提议　<tspan class="mono">get_order({"order_id":"O-1024"})</tspan></text>
+  </g>
+
+  <g aria-label="阶段三，通过 Host 检查才执行订单查询">
+    <rect class="panel" x="48" y="502" width="1184" height="238" rx="17" fill="#fbf0df" stroke="#ead9bd"/>
+    <text x="69" y="532" class="step ink-tool">03 / 工具执行</text>
+    <text x="69" y="561" class="phase">先校验再查询</text>
+    <text x="69" y="589" class="small">只读也要授权</text>
+    <rect x="220" y="535" width="214" height="111" rx="12" class="card"/>
+    <text x="239" y="569" class="name">Host · 执行门禁</text>
+    <text x="239" y="596" class="body">核对工具与参数格式</text>
+    <text x="239" y="621" class="body">核对用户是否有权读订单</text>
+    <rect x="516" y="535" width="146" height="111" rx="12" class="card"/>
+    <text x="533" y="569" class="name">MCP Client</text>
+    <text x="533" y="596" class="body">Host 内发请求</text>
+    <text x="533" y="621" class="body">接收工具响应</text>
+    <rect x="783" y="535" width="152" height="111" rx="12" class="card"/>
+    <text x="798" y="569" class="name">MCP Server</text>
+    <text x="798" y="596" class="body">校验入参与权限</text>
+    <text x="798" y="621" class="body">调用 <tspan class="mono">get_order</tspan></text>
+    <rect x="1056" y="535" width="152" height="111" rx="12" class="card"/>
+    <text x="1073" y="569" class="name">订单服务</text>
+    <text x="1073" y="596" class="body">检查订单归属</text>
+    <text x="1073" y="621" class="body">读取当前状态</text>
+    <path class="route tool" d="M 434 581 H 516"/>
+    <text x="475" y="571" class="label mid ink-tool">通过</text>
+    <path class="route tool" d="M 662 581 H 783"/>
+    <text x="722.5" y="571" class="label mid ink-tool mono">tools/call</text>
+    <path class="route tool" d="M 935 581 H 1056"/>
+    <text x="995.5" y="571" class="label mid ink-tool">查订单</text>
+    <path class="route tool" d="M 1056 626 H 935"/>
+    <text x="995.5" y="616" class="label mid ink-tool">订单状态</text>
+    <path class="route tool" d="M 783 626 H 662"/>
+    <text x="722.5" y="616" class="label mid ink-tool">结构化结果</text>
+    <rect x="220" y="685" width="214" height="38" rx="9" class="deny"/>
+    <path class="route stop" d="M 327 646 V 685"/>
+    <text x="339" y="670" class="label ink-stop">未通过</text>
+    <text x="327" y="709" class="body mid ink-stop">拒绝，不发送 <tspan class="mono">tools/call</tspan></text>
+  </g>
+
+  <g aria-label="阶段四，Host 将工具结果作为观察交给模型">
+    <rect class="panel" x="48" y="753" width="1184" height="133" rx="17" fill="#e6f3ec" stroke="#cfe1d7"/>
+    <text x="69" y="783" class="step ink-model">04 / 结果回流</text>
+    <text x="69" y="812" class="phase">基于观察作答</text>
+    <text x="69" y="840" class="small">不靠模型猜状态</text>
+    <rect x="220" y="774" width="442" height="90" rx="12" class="card"/>
+    <text x="240" y="803" class="name">Host · 关联原调用</text>
+    <text x="240" y="829" class="body">收到 <tspan class="mono">O-1024</tspan> 的结构化状态，再转交模型</text>
+    <text x="240" y="851" class="body">由 Host 把模型答复展示给用户</text>
+    <path class="route tool" d="M 589 646 V 774"/>
+    <text x="602" y="713" class="label ink-tool">Client 将结果交给 Host</text>
+    <rect x="915" y="774" width="293" height="90" rx="12" class="card"/>
+    <text x="935" y="810" class="name">模型 · 生成答复</text>
+    <text x="935" y="837" class="body">「订单 O-1024 已发货。」</text>
+    <path class="route tool" d="M 662 809 H 915"/>
+    <text x="788.5" y="800" class="label mid ink-tool">工具观察：已发货（示例）</text>
+    <path class="route model" d="M 915 847 H 662"/>
+    <text x="788.5" y="838" class="label mid ink-model">返回自然语言答复</text>
+  </g>
+
+  <rect x="48" y="900" width="1184" height="45" rx="10" fill="#edf1f6"/>
+  <text x="68" y="928" class="tag ink-model">区分两层</text>
+  <text x="159" y="928" class="body"><tspan font-weight="700">Function Calling</tspan> 是模型接口的调用提议机制；<tspan font-weight="700">MCP</tspan> 是 Client 与 Server 之间发现和调用外部工具的协议。两者可配合，不等同。</text>
+  <g aria-label="图例">
+    <text x="48" y="971" class="tag">图例</text>
+    <path class="route init" d="M 100 966 H 140"/><text x="151" y="971" class="small">初始化与发现</text>
+    <path class="route model" d="M 295 966 H 335"/><text x="346" y="971" class="small">模型接口往返</text>
+    <path class="route tool" d="M 490 966 H 530"/><text x="541" y="971" class="small">工具调用与结果回流</text>
+    <path class="route stop" d="M 736 966 H 776"/><text x="787" y="971" class="small">未通过，不调用</text>
+  </g>
+  <path d="M 48 986 H 1232" stroke="#d8e1e8"/>
+  <text x="48" y="1008" class="small">证据</text>
+  <a href="../03-工具调用与模型上下文协议.md" target="_blank" rel="noopener"><text x="100" y="1008" class="link">专题 03 · 第 01–04、10 题</text></a>
+  <a href="https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/docs/specification/2025-11-25/server/tools.mdx" target="_blank" rel="noopener"><text x="350" y="1008" class="link">MCP Tools · 2025-11-25</text></a>
+  <a href="https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/docs/specification/2025-11-25/basic/lifecycle.mdx" target="_blank" rel="noopener"><text x="591" y="1008" class="link">MCP Lifecycle · 2025-11-25</text></a>
+</svg>
+</body>
+</html>

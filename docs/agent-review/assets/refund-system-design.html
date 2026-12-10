@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10 · 退款 Agent：端到端系统职责</title>
+<style>
+  body{margin:0;background:#f7f8fa}
+  svg{display:block;width:1280px;height:1040px;font:15px "PingFang SC","Noto Sans CJK SC",sans-serif;color:#192a39}
+  text{fill:currentColor}.title{font-size:37px;font-weight:700}.kicker{font-size:14px;font-weight:700;letter-spacing:1.6px;fill:#304987}
+  .section{font-size:20px;font-weight:700}.name{font-size:18px;font-weight:700}.sub{fill:#405567}.small{font-size:14px;fill:#405567}.label{font-size:13px;font-weight:600;fill:#405567}
+  .api{font:13px ui-monospace,Menlo,monospace;fill:#304987}.accent{font-weight:700;fill:#285c52}.warn{font-weight:700;fill:#923c2e}.violet{fill:#594580}
+  .card{fill:#fff;stroke:#bacad6}.dep-card{fill:#fff;stroke:#d4b99a}.line{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .call{stroke:#304987;marker-end:url(#call)}.both{marker-start:url(#call)}.dep{stroke:#9a5a1d;marker-end:url(#dep)}.event{stroke:#735e9b;stroke-dasharray:5 5;marker-end:url(#event)}
+  a text{fill:#304987;text-decoration:underline}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1040" viewBox="0 0 1280 1040" role="img" aria-labelledby="title desc">
+  <title id="title">10 · 退款 Agent：端到端系统职责</title>
+  <desc id="desc">已登录用户取得报价，确认后创建唯一操作，再由 Worker 执行或补查。订单和政策服务提供依据，退款服务保护资金并给权威结果，状态接口读取持久记录后返回用户。</desc>
+  <defs>
+    <marker id="call" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#304987"/></marker>
+    <marker id="dep" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#9a5a1d"/></marker>
+    <marker id="event" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#735e9b"/></marker>
+  </defs>
+  <rect width="1280" height="1040" fill="#f7f8fa"/>
+  <rect x="40" y="27" width="28" height="4" rx="2" fill="#304987"/>
+  <text x="40" y="55" class="kicker">AGENT 面试题集 / 专题 10</text>
+  <rect x="1084" y="35" width="156" height="31" rx="15.5" fill="#e9edf9"/>
+  <text x="1162" y="56" text-anchor="middle" class="label">教学逻辑视图</text>
+  <text x="40" y="101" class="title">退款 Agent：端到端系统职责</text>
+  <text x="41" y="129" class="sub">以一笔 199 元退款看清同步反馈、异步执行和资金边界；订单、金额、接口与编号均为教学示例。</text>
+
+  <rect x="302" y="150" width="472" height="63" rx="13" fill="#e6f0f7" stroke="#b6cad8"/>
+  <text x="322" y="177" class="name">已登录用户 / 退款页面</text>
+  <text x="322" y="199" class="sub">「我要退 O-1024 的 199 元」</text>
+
+  <rect x="40" y="233" width="890" height="554" rx="17" fill="#edf2f7" stroke="#d3dfe8"/>
+  <rect x="943" y="233" width="296" height="554" rx="17" fill="#fbf0df" stroke="#eadac8"/>
+  <rect x="52" y="352" width="866" height="251" rx="13" fill="#e6f3ec"/>
+  <rect x="52" y="622" width="866" height="153" rx="13" fill="#e9edf9"/>
+
+  <text x="63" y="263" class="label">平台职责 / 可对照本人负责范围</text>
+  <text x="63" y="293" class="section">01  会话与报价</text>
+  <text x="63" y="320" class="small">平台编排，不替业务定资格</text>
+  <text x="63" y="382" class="section">02  确认与持久化</text>
+  <text x="63" y="409" class="small">未经确认不得写入</text>
+  <text x="63" y="676" class="section">03  异步执行</text>
+  <text x="63" y="703" class="small">执行、恢复与补查</text>
+  <text x="960" y="260" class="label">依赖边界 / 订单、政策与资金域</text>
+
+  <g aria-label="报价与依赖">
+    <rect x="302" y="244" width="472" height="96" rx="10" class="card"/>
+    <text x="321" y="269" class="name">会话 / 报价服务</text>
+    <text x="321" y="291" class="api">POST /refund-quotes</text>
+    <text x="321" y="313" class="small">读取可信身份；核实归属与政策后给出 19900 分（CNY）</text>
+    <text x="321" y="331" class="small">返回 quote_id、规则版本与有效期，页面显示「待确认」</text>
+    <rect x="963" y="278" width="255" height="111" rx="10" class="dep-card"/>
+    <text x="981" y="305" class="name">订单服务 / 政策服务</text>
+    <text x="981" y="330" class="small">订单服务提供归属与订单事实</text>
+    <text x="981" y="353" class="small">政策服务提供有效规则及版本</text>
+    <text x="981" y="376" class="small">资格或规则无法核验，则不报价</text>
+    <path d="M475 213 V244" class="line call"/>
+    <path d="M590 244 V213" class="line call"/>
+    <text x="464" y="231" class="label" text-anchor="end">申请报价</text>
+    <text x="601" y="231" class="label">报价返回</text>
+    <path d="M774 296 H963" class="line dep"/>
+    <path d="M963 324 H774" class="line dep"/>
+    <text x="868" y="286" text-anchor="middle" class="label">读订单与政策</text>
+    <text x="868" y="314" text-anchor="middle" class="label">订单事实与有效规则</text>
+  </g>
+
+  <g aria-label="确认与操作记录">
+    <rect x="302" y="369" width="472" height="103" rx="10" class="card"/>
+    <text x="321" y="394" class="name">确认 / 提交 API</text>
+    <text x="321" y="416" class="api">POST /refund-operations</text>
+    <text x="321" y="437" class="small">送 quote_id 和有效确认；绑定主体、订单、金额／币种和规则</text>
+    <text x="321" y="458" class="small">复核授权与有效期；资格变化阻止新写，金额变更须重新确认</text>
+    <path d="M302 182 H263 V404 H302" class="line call both"/>
+    <text x="250" y="341" text-anchor="end" class="label">用户确认报价</text>
+    <text x="250" y="365" text-anchor="end" class="label">返回可查编号与状态</text>
+    <path d="M475 472 V497" class="line call"/>
+    <text x="490" y="491" class="label">先持久化，再返操作编号</text>
+    <rect x="302" y="497" width="343" height="96" rx="10" class="card"/>
+    <text x="321" y="523" class="name">操作记录</text>
+    <text x="321" y="546" class="small">写前落盘：operation_id、确认引用与状态版本</text>
+    <text x="321" y="565" class="small">同一确认返回原编号，参数不符则拒绝</text>
+    <text x="321" y="584" class="small">初始「待提交」；晚到回执不能覆盖终态</text>
+    <rect x="102" y="505" width="151" height="124" rx="10" fill="#fff" stroke="#af9fc9" stroke-dasharray="5 4"/>
+    <text x="117" y="529" class="label violet">可选 / 异步投递</text>
+    <text x="117" y="553" class="name">持久事件队列</text>
+    <text x="117" y="575" class="small">操作与待发事件</text>
+    <text x="117" y="595" class="small">同事务落库后投递</text>
+    <text x="117" y="615" class="small">允许重复，消费防重</text>
+    <path d="M302 548 H253" class="line event"/>
+    <path d="M253 610 H278 V679 H302" class="line event"/>
+  </g>
+
+  <g aria-label="Worker 和退款域">
+    <rect x="302" y="649" width="343" height="116" rx="10" class="card"/>
+    <text x="321" y="675" class="name">退款 Worker</text>
+    <text x="321" y="699" class="small">写前重新授权，经工具网关提交；原编号作幂等键</text>
+    <text x="321" y="722" class="small">超时、崩溃、漏回调：先按原编号补查</text>
+    <text x="321" y="745" class="small">授权、原参数与幂等窗口均满足才允许重试</text>
+    <path d="M536 593 V649" class="line call"/>
+    <text x="551" y="622" class="label">无队列：领取待提交记录</text>
+    <path d="M410 649 V593" class="line call"/>
+    <text x="397" y="622" text-anchor="end" class="label">更新状态、保存回执</text>
+    <rect x="963" y="644" width="255" height="121" rx="10" class="dep-card"/>
+    <text x="981" y="673" class="name">退款服务 / 资金域</text>
+    <text x="981" y="696" class="small">幂等记录与资金变更原子提交</text>
+    <text x="981" y="719" class="small">原子检查并占用可退余额</text>
+    <text x="981" y="742" class="small">权威受理、终态与业务回执</text>
+    <path d="M645 675 H963" class="line dep"/>
+    <path d="M645 715 H963" class="line dep"/>
+    <path d="M963 749 H645" class="line dep"/>
+    <text x="803" y="665" text-anchor="middle" class="label">按原键提交</text>
+    <text x="803" y="705" text-anchor="middle" class="label">按原编号查证（不重写）</text>
+    <text x="803" y="739" text-anchor="middle" class="label">权威状态 / 业务回执</text>
+  </g>
+
+  <g aria-label="状态及回执查询回流">
+    <rect x="706" y="497" width="211" height="96" rx="10" class="card"/>
+    <text x="721" y="523" class="name">状态 / 回执查询</text>
+    <text x="721" y="546" class="api" style="font-size:11px">GET /refund-operations/{id}</text>
+    <text x="721" y="570" class="small">归属鉴权后返回已知状态</text>
+    <path d="M706 536 H645" class="line call"/>
+    <path d="M645 558 H706" class="line call"/>
+    <text x="676" y="523" class="label" text-anchor="middle">读记录</text>
+    <path d="M774 182 H1250 V553 H917" class="line call both"/>
+    <text x="1266" y="368" transform="rotate(-90 1266 368)" text-anchor="middle" class="label">查询进度 / 返回状态或回执</text>
+  </g>
+
+  <text x="41" y="817" class="label">同一笔操作的反馈语义 · O-1024 / 199 元 · 示例编号 RF-2048</text>
+  <rect x="40" y="831" width="373" height="91" rx="12" fill="#e6f0f7"/>
+  <rect x="425" y="831" width="402" height="91" rx="12" fill="#f8ebe6"/>
+  <rect x="839" y="831" width="401" height="91" rx="12" fill="#e6f3ec"/>
+  <text x="58" y="858" class="name">待提交 / 已受理</text>
+  <text x="58" y="882" class="small">有操作编号只证明操作已记录。</text>
+  <text x="58" y="904" class="small">退款服务明确接受，才显示「已受理」。</text>
+  <text x="443" y="858" class="name warn">待核实 ≠ 失败</text>
+  <text x="443" y="882" class="small">写超时不等于没退，按 RF-2048 补查。</text>
+  <text x="443" y="904" class="small">还无证据则保持待核实，不换键重提。</text>
+  <text x="857" y="858" class="name accent">退款成功 / 明确失败</text>
+  <text x="857" y="882" class="small">只有资金域的权威终态才能判定结果。</text>
+  <text x="857" y="904" class="small">退款成功不代表支付渠道已经到账。</text>
+
+  <text x="40" y="951" class="label">图例</text>
+  <path d="M89 946 H121" class="line call"/>
+  <text x="132" y="951" class="small">平台请求、状态更新与反馈</text>
+  <path d="M347 946 H379" class="line dep"/>
+  <text x="390" y="951" class="small">业务依赖调用与结果</text>
+  <path d="M563 946 H595" class="line event"/>
+  <text x="606" y="951" class="small">可选事件投递（不保证资金幂等）</text>
+  <path d="M40 970 H1240" stroke="#d3dde4"/>
+  <text x="40" y="1000" class="label">出处</text>
+  <a href="../10-系统设计与项目深挖.md"><text x="90" y="1000" class="small">专题 10 · 第 03–07、13 题</text></a>
+  <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/"><text x="310" y="1000" class="small">AWS Builders’ Library · Making retries safe with idempotent APIs</text></a>
+  <text x="1240" y="1000" class="small" text-anchor="end">真实面试只认领能举证的职责</text>
+</svg>
+</body>
+</html>

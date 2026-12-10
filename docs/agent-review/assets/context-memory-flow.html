@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>上下文工程与记忆｜教学逻辑视图</title>
+<style>
+  html,body{margin:0;background:#f7f8fa}
+  svg{display:block;max-width:100%;height:auto;font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;color:#192a39}
+  text{fill:currentColor} .kicker,.tag,.step,.label,.link{font-size:14px;font-weight:650} .kicker{letter-spacing:2px;color:#34596b}
+  .title{font-size:39px;font-weight:730;letter-spacing:-.5px} .sub{font-size:17px;color:#40576a}
+  .step{letter-spacing:1px} .name{font-size:19px;font-weight:700} .body{font-size:15px;color:#40576a}
+  .small{font-size:13px;color:#4b6070} .mid{text-anchor:middle} .mono{font-family:ui-monospace,"SF Mono",Menlo,"PingFang SC",monospace}
+  .card{fill:#fff;stroke:#c9d5df;stroke-width:1.2} .panel{stroke-width:1}
+  .route{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .request{stroke:#4e6678;marker-end:url(#a-request)} .data{stroke:#2e6b57;marker-end:url(#a-data)}
+  .fact{stroke:#9c4d07;marker-end:url(#a-fact)} .model{stroke:#304987;marker-end:url(#a-model)}
+  .write{stroke:#735180;stroke-dasharray:6 4;marker-end:url(#a-write)}
+  .ink-request{color:#4e6678} .ink-data{color:#2e6b57} .ink-fact{color:#9c4d07} .ink-model{color:#304987} .ink-write{color:#735180} .ink-stop{color:#963f40}
+  .link{color:#24557b;text-decoration:underline;text-underline-offset:3px} a:hover .link{color:#993f0b}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1080" viewBox="0 0 1280 1080" role="img" aria-labelledby="figure-title figure-desc">
+  <title id="figure-title">上下文工程与记忆：本轮注入什么，下次记住什么</title>
+  <desc id="figure-desc">教学逻辑视图。应用先按认证用户、用途与会话或任务授权取用近期对话、任务状态和长期偏好，和直查的业务事实一起按上下文预算组装。本次英文只保留在会话，跨会话的回执语言偏好按策略结构化保存，支持版本、纠错与撤销。</desc>
+  <defs>
+    <marker id="a-request" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#4e6678"/></marker>
+    <marker id="a-data" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#2e6b57"/></marker>
+    <marker id="a-fact" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#9c4d07"/></marker>
+    <marker id="a-model" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#304987"/></marker>
+    <marker id="a-write" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#735180"/></marker>
+  </defs>
+  <rect width="1280" height="1080" fill="#f7f8fa"/>
+  <path d="M 48 36 H 90" stroke="#397b8b" stroke-width="3" stroke-linecap="round"/>
+  <text x="48" y="62" class="kicker">面试题集 / 专题 05</text>
+  <text x="48" y="109" class="title">上下文工程与记忆：本轮怎么用，下次怎么记</text>
+  <text x="48" y="142" class="sub">上下文是一次模型调用的输入；长期偏好存放在模型外，只有相关且获授权时才读。</text>
+  <rect x="1044" y="42" width="188" height="37" rx="18.5" fill="#e4eef2" stroke="#cbdde6"/>
+  <text x="1138" y="66" class="tag mid">教学逻辑视图</text>
+  <text x="1232" y="107" class="small" text-anchor="end">不对应真实厂商源码</text>
+
+  <g aria-label="请求入口">
+    <rect class="panel" x="48" y="162" width="1184" height="68" rx="15" fill="#e6f0f7" stroke="#cfdee8"/>
+    <text x="70" y="203" class="step ink-request">01 / 应用接收请求</text>
+    <text x="255" y="203" class="name">「帮我查 O-1024 的退款进度，回执这次用英文。」</text>
+    <text x="1208" y="203" class="small" text-anchor="end">教学示例</text>
+  </g>
+
+  <g aria-label="按授权读取三类来源">
+    <rect class="panel" x="48" y="257" width="848" height="293" rx="17" fill="#e6f3ec" stroke="#cfe1d7"/>
+    <rect x="68" y="275" width="808" height="83" rx="12" class="card"/>
+    <text x="87" y="306" class="step ink-data">02 / 授权后按需读取</text>
+    <text x="87" y="333" class="body">先从认证信息确定租户、用户与用途，再校验会话或任务范围；未获授权不读、不注入。</text>
+    <path class="route request" d="M 472 230 V 275"/>
+    <text x="485" y="249" class="label ink-request">携带可信身份与会话</text>
+    <rect x="68" y="405" width="252" height="116" rx="12" class="card"/>
+    <text x="87" y="436" class="name">近期对话</text>
+    <text x="87" y="463" class="body">只取当前会话中相关的轮次</text>
+    <text x="87" y="490" class="body">例：本次回执用英文</text>
+    <rect x="346" y="405" width="252" height="116" rx="12" class="card"/>
+    <text x="365" y="436" class="name">任务状态</text>
+    <text x="365" y="463" class="body">按任务 ID 恢复授权检查点</text>
+    <text x="365" y="490" class="body">例：O-1024，待查到账状态</text>
+    <rect x="624" y="405" width="252" height="116" rx="12" class="card"/>
+    <text x="643" y="436" class="name">长期偏好</text>
+    <text x="643" y="463" class="body">按用户和用途精确取有效版本</text>
+    <text x="643" y="490" class="body">例：回执默认用简体中文</text>
+    <path class="route request" d="M 121 358 V 405"/>
+    <text x="134" y="388" class="label ink-request">会话 ID + 相关轮次</text>
+    <path class="route request" d="M 399 358 V 405"/>
+    <text x="412" y="388" class="label ink-request">获授权的任务 ID</text>
+    <path class="route request" d="M 677 358 V 405"/>
+    <text x="690" y="388" class="label ink-request">用户 + 回执用途</text>
+  </g>
+
+  <g aria-label="独立的业务事实查询">
+    <rect class="panel" x="928" y="257" width="304" height="293" rx="17" fill="#fbf0df" stroke="#ead9bd"/>
+    <text x="950" y="292" class="step ink-fact">独立通道 / 权威业务事实</text>
+    <rect x="949" y="318" width="262" height="177" rx="12" class="card"/>
+    <text x="969" y="352" class="name">退款服务</text>
+    <text x="969" y="380" class="body">验权后按订单号读取当前状态</text>
+    <path d="M 969 400 H 1191" stroke="#ece2d4"/>
+    <text x="969" y="429" class="body">O-1024 · 199 元（示例）</text>
+    <text x="969" y="459" class="name ink-fact">已提交，未到账</text>
+    <text x="949" y="526" class="small ink-stop">不能用旧聊天或记忆替代实时结果。</text>
+    <path class="route fact" d="M 1179 230 V 318"/>
+    <text x="1165" y="249" text-anchor="end" class="label ink-fact">应用按需直查</text>
+    <path class="route fact" d="M 1211 470 H 1221 V 650 H 896"/>
+    <text x="950" y="637" class="label ink-fact">最小事实字段 + 查询时间</text>
+  </g>
+
+  <g aria-label="汇入预算控制并注入模型">
+    <rect class="panel" x="48" y="578" width="848" height="113" rx="15" fill="#e9edf9" stroke="#d4ddee"/>
+    <path class="route data" d="M 121 521 V 578"/>
+    <text x="134" y="554" class="label ink-data">相关消息</text>
+    <path class="route data" d="M 399 521 V 578"/>
+    <text x="412" y="554" class="label ink-data">步骤与未决项</text>
+    <path class="route data" d="M 677 521 V 578"/>
+    <text x="690" y="554" class="label ink-data">相关且有效的偏好</text>
+    <text x="69" y="609" class="step ink-model">03 / 在 Token 预算内组装</text>
+    <text x="69" y="639" class="body">先留输出余量，保留系统规则、当前问题和必要事实；其余内容按相关性压缩或剔除。</text>
+    <text x="69" y="666" class="body">同一回执用途：本轮明确的「用英文」优先，只覆盖本次输出，不改长期默认值。</text>
+    <rect class="panel" x="48" y="731" width="848" height="67" rx="15" fill="#e6f0f7" stroke="#cfdee8"/>
+    <path class="route model" d="M 472 691 V 731"/>
+    <text x="485" y="716" class="label ink-model">仅注入筛选后的本轮输入</text>
+    <text x="69" y="772" class="name">模型生成英文回执</text>
+    <text x="276" y="771" class="body">据实时状态说明：O-1024 的 199 元退款已提交，尚未到账。</text>
+  </g>
+
+  <g aria-label="两条独立写入分支与偏好治理">
+    <rect class="panel" x="48" y="819" width="1184" height="159" rx="17" fill="#f0ebf6" stroke="#ddd4e8"/>
+    <text x="69" y="849" class="step ink-write">独立写入路径 / 先区分跨会话意图与临时意图</text>
+    <rect x="68" y="865" width="194" height="81" rx="10" class="card"/>
+    <text x="82" y="895" class="body">「以后回执用简体中文」</text>
+    <text x="82" y="923" class="small">明确的跨会话偏好</text>
+    <path class="route write" d="M 262 910 H 389"/>
+    <text x="325.5" y="901" class="label mid ink-write">策略允许才写</text>
+    <rect x="389" y="865" width="296" height="81" rx="10" class="card"/>
+    <text x="405" y="892" class="name">长期偏好 · 结构化保存</text>
+    <text x="405" y="915" class="small mono">receipt.language = zh-CN</text>
+    <text x="405" y="936" class="small">绑定租户、用户、来源与版本</text>
+    <rect x="719" y="865" width="182" height="81" rx="10" class="card"/>
+    <text x="735" y="895" class="body">「这次英文」</text>
+    <text x="735" y="923" class="small">临时要求</text>
+    <path class="route write" d="M 901 910 H 1007"/>
+    <text x="954" y="901" class="label mid ink-write">仅本会话</text>
+    <rect x="1007" y="865" width="205" height="81" rx="10" class="card"/>
+    <text x="1023" y="895" class="name">近期对话</text>
+    <text x="1023" y="923" class="small">仅本轮生效，不写长期值</text>
+    <text x="68" y="967" class="small ink-write">长期偏好治理：纠错生成新版本；撤销后停止读取并使旧索引与缓存失效。没有临时覆盖且偏好仍有效时，下次回执默认简体中文。</text>
+  </g>
+
+  <g aria-label="图例">
+    <text x="48" y="1009" class="tag">图例</text>
+    <path class="route request" d="M 100 1004 H 140"/><text x="151" y="1009" class="small">请求 / 授权读取</text>
+    <path class="route data" d="M 308 1004 H 348"/><text x="359" y="1009" class="small">记忆读取结果</text>
+    <path class="route fact" d="M 511 1004 H 551"/><text x="562" y="1009" class="small">业务查询与回包</text>
+    <path class="route model" d="M 719 1004 H 759"/><text x="770" y="1009" class="small">模型注入</text>
+    <path class="route write" d="M 892 1004 H 932"/><text x="943" y="1009" class="small">写入分支</text>
+  </g>
+  <path d="M 48 1025 H 1232" stroke="#d8e1e8"/>
+  <text x="48" y="1051" class="small">证据</text>
+  <a href="../05-上下文工程与记忆.md" target="_blank" rel="noopener"><text x="100" y="1051" class="link">专题 05 · 上下文、偏好与授权</text></a>
+  <a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener"><text x="390" y="1051" class="link">Anthropic · 按需获取、压缩与结构化笔记</text></a>
+</svg>
+</body>
+</html>
