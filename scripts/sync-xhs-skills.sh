@@ -5,7 +5,7 @@
 # 也可手动执行：bash scripts/sync-xhs-skills.sh
 set -euo pipefail
 
-REPO="/Users/Doc/agent/lovin-skills"
+REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 TARGET="/Users/cocochimp/Library/Application Support/Doubao/Profile 1/.doubao/agent_mode/workspace/.user_skills"
 
 if [ ! -d "$TARGET" ]; then

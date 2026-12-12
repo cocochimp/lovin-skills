@@ -11,7 +11,7 @@ import os
 import shutil
 import sys
 
-REPO = "/Users/Doc/agent/lovin-skills"
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TARGET = "/Users/cocochimp/Library/Application Support/Doubao/Profile 1/.doubao/agent_mode/workspace/.user_skills"
 SKILLS = ["xhs-writes", "xhs-review"]
 
