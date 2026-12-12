@@ -12,6 +12,7 @@ Claude Code agent skills 集合仓库。每个 skill 是独立的 prompt 驱动�
 | `draw-architecture-png` | `/draw-architecture-png`、"画架构图"、"架构对比图" | 核对架构证据，用 HTML + SVG 排版并导出高清 PNG 和可编辑源文件 |
 | `xhs-writes` | "写小红书"、"小红书笔记"、`/xhs-writes` | 小红书内容生成：选题→标题→内容 |
 | `xhs-review` | "复盘小红书"、"小红书数据"、`/xhs-review` | 小红书数据复盘：分析→快照→策略 |
+| `latex-resume` | "写简历"、"改简历"、"简历优化"、"简历包装"、"导出简历 PNG" | 简历诊断→量化重写→A4 模板渲染→导出 HTML/PNG |
 
 ## 使用方式
 

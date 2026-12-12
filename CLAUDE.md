@@ -30,6 +30,7 @@ cd .claude/skills
 ln -sf ../../gzh-review gzh-review
 ln -sf ../../gzh-writes gzh-writes
 ln -sf ../../skill-scenario-generator skill-scenario-generator
+ln -sf ../../latex-resume latex-resume
 ```
 
 > **注意**：`.claude/` 目录在 `.gitignore` 中被忽略，因此符号链接不会被 git 跟踪。克隆仓库后，Claude Code 会根据以上指令自动创建所需的符号链接。
@@ -43,6 +44,7 @@ ln -sf ../../skill-scenario-generator skill-scenario-generator
 | `skill-scenario-generator` | "Skill 使用案例"、"Skill 具体场景" | 为指定 Skill 生成 5 个可复制执行的玩法场景 |
 | `xhs-writes` | "写小红书"、"小红书笔记" | 小红书内容生成 |
 | `xhs-review` | "复盘小红书"、"小红书数据" | 小红书数据复盘 |
+| `latex-resume` | "写简历"、"改简历"、"简历优化"、"简历包装"、"导出简历 PNG" | 简历诊断、量化重写、模板渲染与 PNG 导出 |
 
 ## 开发规范
 

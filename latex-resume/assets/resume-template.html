@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23131A28'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='16' font-weight='700' fill='white' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
+<title>{{姓名}} · 简历</title>
+<style>
+  :root{
+    --accent:#131A28;
+    --body:#333333;
+    --muted:#6b7280;
+    --rule:#999999;
+    --screen-bg:#e9ecef;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--screen-bg);
+    color:var(--body);
+    font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Heiti SC",sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.55;
+  }
+  .page{
+    width:210mm;
+    min-height:297mm;
+    background:#fff;
+    margin:24px auto;
+    padding:16mm 18mm 18mm;
+    box-shadow:0 2px 14px rgba(0,0,0,.12);
+  }
+  .resume-head{padding-bottom:2px;}
+  .name{font-size:32px;font-weight:800;color:var(--accent);letter-spacing:1px;line-height:1.1;}
+  .objective{font-size:14px;font-weight:700;margin-top:6px;}
+  .contact{font-size:12.5px;color:var(--muted);margin-top:6px;}
+  .contact span{margin-right:18px;}
+  section{margin-top:16px;}
+  h2{
+    font-size:15.5px;font-weight:800;color:var(--accent);
+    margin:0 0 8px;padding-bottom:4px;
+    border-bottom:1px solid var(--rule);
+    letter-spacing:.3px;
+  }
+  .entry-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;}
+  .entry-title{font-size:14px;font-weight:800;color:var(--accent);}
+  .entry-date{font-size:12.5px;color:var(--muted);white-space:nowrap;}
+  .entry-line{font-size:13px;margin:3px 0;}
+  .stack{font-size:12.5px;}
+  ul{margin:6px 0 0;padding-left:19px;}
+  li{margin:0 0 7px;font-size:13px;line-height:1.6;}
+  li:last-child{margin-bottom:0;}
+  .tag{font-weight:700;color:var(--body);}
+  strong{font-weight:700;color:var(--body);}
+  .metric{font-weight:800;color:var(--accent);}
+  .edu-detail{font-size:13px;margin-top:3px;}
+  @media print{
+    body{background:#fff;}
+    .page{width:auto;min-height:auto;margin:0;box-shadow:none;padding:0;}
+    @page{size:A4;margin:14mm 16mm;}
+    h2,.entry-head{break-inside:avoid;}
+    li{break-inside:avoid-page;}
+  }
+</style>
+</head>
+<body>
+  <main class="page">
+
+    <header class="resume-head">
+      <div class="name">{{姓名}}</div>
+      <div class="objective">求职意向：{{求职意向}}</div>
+      <div class="contact">
+        <span>联系方式：{{联系方式}}</span>
+        <span>邮箱：{{邮箱}}</span>
+        <span>年龄：{{年龄}}</span>
+      </div>
+    </header>
+
+    <section>
+      <h2>教育经历</h2>
+      <div class="entry-head">
+        <div class="entry-title">{{学校}}　{{专业}}</div>
+        <div class="entry-date">{{教育时间}}</div>
+      </div>
+      <div class="edu-detail">{{学历与成绩}}</div>
+      <div class="edu-detail">获奖：{{获奖情况}}</div>
+    </section>
+
+    <section>
+      <h2>专业技能</h2>
+      <ul>
+        <li><span class="tag">{{技能分类一}}：</span>{{技能内容}}</li>
+        <li><span class="tag">{{技能分类二}}：</span>{{技能内容}}</li>
+        <li><span class="tag">{{技能分类三}}：</span>{{技能内容}}</li>
+        <li><span class="tag">{{技能分类四}}：</span>{{技能内容}}</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>实习经历</h2>
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">{{实习标题}}</div>
+          <div class="entry-date">{{实习时间}}</div>
+        </div>
+        <div class="entry-line stack"><span class="tag">技术栈：</span>{{实习技术栈}}</div>
+        <div class="entry-line"><span class="tag">项目背景：</span>{{实习背景}}</div>
+        <ul>
+          <li><span class="tag">{{条目小标题}}：</span>{{针对的问题与方案}}<span class="metric">{{量化指标}}</span></li>
+          <li><span class="tag">{{条目小标题}}：</span>{{针对的问题与方案}}<span class="metric">{{量化指标}}</span></li>
+          <li><span class="tag">{{条目小标题}}：</span>{{针对的问题与方案}}<span class="metric">{{量化指标}}</span></li>
+          <li><span class="tag">{{条目小标题}}：</span>{{针对的问题与方案}}<span class="metric">{{量化指标}}</span></li>
+          <li><span class="tag">{{条目小标题}}：</span>{{针对的问题与方案}}<span class="metric">{{量化指标}}</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>项目经历</h2>
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">{{项目标题}}</div>
+          <div class="entry-date"></div><!-- 源数据无时间则留空，不写待补充 -->
+        </div>
+        <div class="entry-line stack"><span class="tag">技术栈：</span>{{项目技术栈}}</div>
+        <div class="entry-line"><span class="tag">项目背景：</span>{{项目背景}}</div>
+        <ul>
+          <li><span class="tag">{{条目小标题}}：</span>{{针对的问题与方案}}<span class="metric">{{量化指标}}</span></li>
+          <li><span class="tag">{{条目小标题}}：</span>{{针对的问题与方案}}<span class="metric">{{量化指标}}</span></li>
+          <li><span class="tag">{{条目小标题}}：</span>{{针对的问题与方案}}<span class="metric">{{量化指标}}</span></li>
+          <li><span class="tag">{{条目小标题}}：</span>{{针对的问题与方案}}<span class="metric">{{量化指标}}</span></li>
+          <li><span class="tag">{{条目小标题}}：</span>{{针对的问题与方案}}<span class="metric">{{量化指标}}</span></li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>

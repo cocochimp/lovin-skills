@@ -1,0 +1,8 @@
+{
+  "name": "latex-resume",
+  "private": true,
+  "description": "Dependencies for latex-resume PNG export",
+  "dependencies": {
+    "playwright": "^1.60.0"
+  }
+}
